@@ -196,6 +196,6 @@ show();
 fetch('/api/health').then((r) => r.json()).then(({ keyConfigured }) => {
   if (keyConfigured) return;
   const banner = document.getElementById('banner');
-  banner.textContent = 'Scanning is off: the server has no Gemini API key yet. Add it to .env and restart the server.';
+  banner.textContent = 'Scanning is off: the server has no valid Gemini API key yet. Set GEMINI_API_KEY in Settings > Secrets.';
   banner.hidden = false;
 }).catch(() => {});

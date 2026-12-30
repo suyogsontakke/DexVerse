@@ -1,0 +1,10 @@
+{
+  "name": "DEXVERSE: The Real-World Pokédex",
+  "description": "DEXVERSE identifies real objects from a photo and tells you what to do next.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
