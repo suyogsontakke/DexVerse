@@ -78,7 +78,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.error(error.code === 'EADDRINUSE' ? `Port ${port} is already in use. Close the other server first.` : error.message);
     process.exit(1);
   });
-  server.listen(port, '127.0.0.1', () => {
+  server.listen(port, '0.0.0.0', () => {
     console.log(`DEXVERSE is running: http://localhost:${port}`);
     console.log(config.apiKey ? 'Gemini key: found' : 'Gemini key: MISSING. Paste it in .env and restart.');
   });
