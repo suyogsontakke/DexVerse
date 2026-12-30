@@ -7,7 +7,7 @@
   "engines": { "node": ">=20.12" },
   "scripts": {
     "dev": "PORT=3000 node server.mjs",
-    "build": "node --check server.mjs && node --check lib/scan.mjs",
+    "build": "node --check api/health.mjs && node --check api/scan.mjs && node --check lib/scan.mjs",
     "start": "node server.mjs",
     "test": "node --test"
   }
