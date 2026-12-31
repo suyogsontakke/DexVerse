@@ -9,6 +9,7 @@
     <a href="https://dexverse-ai.vercel.app"><img src="https://img.shields.io/badge/Live%20demo-online-d92f35?style=flat-square" alt="Live demo"/></a>
     <a href="https://github.com/suyogsontakke/DexVerse/stargazers"><img src="https://img.shields.io/github/stars/suyogsontakke/DexVerse?style=flat-square" alt="Stars"/></a>
     <a href="https://github.com/suyogsontakke/DexVerse/forks"><img src="https://img.shields.io/github/forks/suyogsontakke/DexVerse?style=flat-square" alt="Forks"/></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License: MIT"/></a>
     <img src="https://img.shields.io/github/languages/top/suyogsontakke/DexVerse?style=flat-square&logo=typescript&logoColor=white&color=3178C6" alt="Top language: TypeScript"/>
     <img src="https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=nextdotjs" alt="Next.js 16"/>
     <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square" alt="PRs welcome"/>
@@ -224,7 +225,7 @@ Contributions, issues and feature requests are welcome! Feel free to check the [
 
 ## 📄 License
 
-No license has been chosen yet, so all rights are reserved by the authors.
+Distributed under the MIT License. See [LICENSE](LICENSE) for the full text.
 
 ---
 
