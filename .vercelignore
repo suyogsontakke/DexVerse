@@ -1,8 +1,0 @@
-# Laptop-only files. Vercel uses api/ and public/ instead.
-server.mjs
-start.ps1
-START.bat
-test
-.env
-.env.*
-*.zip
