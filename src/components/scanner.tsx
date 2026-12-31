@@ -120,7 +120,8 @@ function ScanSession() {
   }
 
   function pickFile(file: File | undefined) {
-    if (!file || scanning) return;
+    // Pasting works anywhere on the page, so it must not replace a result that is on screen.
+    if (!file || scanning || find) return;
     const problem = checkFile(file);
     if (problem) setError(problem);
     else void loadPicture(file);

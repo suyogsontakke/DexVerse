@@ -4,6 +4,8 @@ import { z } from "zod";
 
 const MAX_BYTES = 4 * 1024 * 1024;
 const PER_MINUTE = 10;
+/** For all visitors of a route together. The address below can be faked, so it can't be the only limit on the quota. */
+const TOTAL_PER_MINUTE = 60;
 
 type Picture = { mimeType: string; data: string };
 
@@ -29,12 +31,17 @@ function sniff(b: Uint8Array) {
 
 // shortcut: in-memory and per server process, move to a shared store if this is deployed publicly at scale.
 const hits = new Map<string, number[]>();
-function overLimit(who: string) {
+const totals = new Map<string, number[]>();
+function overLimit(route: string, ip: string) {
   const now = Date.now();
+  const who = `${route} ${ip}`;
   if (hits.size > 5000) hits.clear();
-  const recent = (hits.get(who) ?? []).filter((t) => now - t < 60_000);
-  if (recent.length >= PER_MINUTE) return true;
-  hits.set(who, [...recent, now]);
+  const recent = (times: number[] = []) => times.filter((t) => now - t < 60_000);
+  const own = recent(hits.get(who));
+  const all = recent(totals.get(route));
+  if (own.length >= PER_MINUTE || all.length >= TOTAL_PER_MINUTE) return true;
+  hits.set(who, [...own, now]);
+  totals.set(route, [...all, now]);
   return false;
 }
 
@@ -61,7 +68,7 @@ export async function readForm(request: Request, route: string) {
   const text = typeof name === "string" ? name.trim().slice(0, 400) : "";
   if (!image && !text) return fail(400, "no_image", "No photo was sent. Choose one and try again.");
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
-  if (overLimit(`${route} ${ip}`)) return fail(429, "rate_limited", "That's a lot of scans in one minute. Wait a moment and try again.");
+  if (overLimit(route, ip)) return fail(429, "rate_limited", "That's a lot of scans in one minute. Wait a moment and try again.");
   return { image, text };
 }
 

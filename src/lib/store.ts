@@ -7,7 +7,7 @@ import type { DemoId } from "./demos";
 import { isPremium, readRating } from "./rarity";
 import { readRecipe, type Recipe } from "./recipe";
 import type { ModelId } from "./models";
-import { aboutSchema, impactSchema, type ScanResult } from "./scan-schema";
+import { aboutSchema, impactSchema, usableFinds, type ScanResult } from "./scan-schema";
 import { toast } from "./toast";
 
 export type Find = ScanResult & {
@@ -52,7 +52,7 @@ const listeners = new Set<() => void>();
 
 /** Brings data from earlier versions up to date: no sample finds, no damaged 3D models, and every card has a number and a rating. */
 function upgrade(saved: DexState): DexState {
-  const old = saved.finds.filter((f: Find & { source?: string }) => f.source !== "starter" && f.source !== "demo");
+  const old = usableFinds(saved.finds).filter((f: Find & { source?: string }) => f.source !== "starter" && f.source !== "demo");
   let cards = Math.max(Number(saved.cards) || 0, ...old.map((f) => f.no || 0));
   // Finds are stored newest first, so the oldest gets the lowest number.
   const finds = old.reverse().map((f) => {
