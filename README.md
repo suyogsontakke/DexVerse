@@ -1,89 +1,243 @@
-# DEXVERSE
+<div align="center">
+  <img src="public/icon.svg" alt="DEXVERSE logo" width="120" />
+  <h1>DEXVERSE - The Real-World Field Guide</h1>
+  <p>
+    Point your camera at an everyday object or problem. DEXVERSE uses AI to say what it probably is, what to do next, and turns it into a collectible 3D card.
+  </p>
 
-Scan the world. Discover something rare.
+  <p>
+    <a href="https://dexverse-ai.vercel.app"><img src="https://img.shields.io/badge/Live%20demo-online-d92f35?style=flat-square" alt="Live demo"/></a>
+    <a href="https://github.com/suyogsontakke/DexVerse/stargazers"><img src="https://img.shields.io/github/stars/suyogsontakke/DexVerse?style=flat-square" alt="Stars"/></a>
+    <a href="https://github.com/suyogsontakke/DexVerse/forks"><img src="https://img.shields.io/github/forks/suyogsontakke/DexVerse?style=flat-square" alt="Forks"/></a>
+    <img src="https://img.shields.io/github/languages/top/suyogsontakke/DexVerse?style=flat-square&logo=typescript&logoColor=white&color=3178C6" alt="Top language: TypeScript"/>
+    <img src="https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=nextdotjs" alt="Next.js 16"/>
+    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square" alt="PRs welcome"/>
+  </p>
 
-A field guide for everyday problems. Photograph an object or issue and DEXVERSE says what it probably is, files it under one of five Dexes (EcoDex, CivicDex, PlantDex, FoodDex, LearnDex), gives the next few steps, and turns it into a collectible card.
+  <strong>Live Demo: <a href="https://dexverse-ai.vercel.app">dexverse-ai.vercel.app</a></strong>
+  <p>No account needed. Try a demo scan first.</p>
+</div>
 
-Built with Next.js, TypeScript, Tailwind CSS, Three.js and the Google GenAI SDK.
+![DEXVERSE home page](docs/images/home.webp)
 
-## Run it
+---
 
-Needs Node.js 22 or newer.
+## 📖 Table of Contents
+
+<details><summary>Table of Contents</summary>
+
+* [🚀 About This Project](#-about-this-project)
+* [📚 The Five Dexes](#-the-five-dexes)
+* [✨ Key Features](#-key-features)
+* [📸 Screenshots](#-screenshots)
+* [🧱 Technologies Used](#-technologies-used)
+* [🔗 System Architecture](#-system-architecture)
+* [🧰 Getting Started](#-getting-started)
+  * [📋 Prerequisites](#-prerequisites)
+  * [📦 Installation](#-installation)
+  * [💻 Run Locally](#-run-locally)
+  * [🧪 Commands](#-commands)
+* [🔒 Environment Variables](#-environment-variables)
+* [🌍 Deployment](#-deployment)
+* [🤝 Contributing](#-contributing)
+* [📄 License](#-license)
+* [💎 Acknowledgements](#-acknowledgements)
+
+</details>
+
+---
+
+## 🚀 About This Project
+
+We walk past hundreds of things every day without knowing what they are made of, how to throw them away, or who to tell when they are broken. **DEXVERSE** turns that into a game of discovery.
+
+Take a photo of one object or issue. **Google Gemini** identifies it, the app files it under one of five Dexes, and you get a short list of next steps, a reason why it matters, and a card with its own little 3D character to keep.
+
+Built by **Team Quantum Sparks** for VishwaNova 2.0.
+
+---
+
+## 📚 The Five Dexes
+
+| Dex | What it covers | What you get | SDG |
+| --- | --- | --- | --- |
+| ♻️ **EcoDex** | Waste and materials | What it is made of and how to dispose of or reuse it | 12 |
+| 🚧 **CivicDex** | Streets and shared places | A severity estimate and a report draft to send yourself | 11 |
+| 🌿 **PlantDex** | Plants, indoors and out | Likely name, care tips and what a photo can't confirm | 15 |
+| 🍅 **FoodDex** | Whatever is in your fridge | Storage tips and ideas for using it soon | 12.3 |
+| 💡 **LearnDex** | Everyday objects | How it works, what it is for and a few short facts | 4 |
+
+---
+
+## ✨ Key Features
+
+* **AI Photo Scan:** Use the camera, or upload, drop or paste a photo. Scanning starts by itself.
+* **Honest Confidence:** Every result shows how sure the AI is. A weak scan asks for a better photo instead of guessing.
+* **What to Do Next:** Clear steps, a safety note and a "Why this matters" box with one small thing to do now.
+* **Collectible 3D Cards:** Gemini designs a parts list for each find and **Three.js** builds it into a cartoon you can spin.
+* **My Dex:** A book with 50 everyday entries to fill, plus search, sorting and filters by Dex and rarity.
+* **Rarity:** Common, uncommon, rare and legendary finds. Rarity is checked against a curated list or marked as an estimate.
+* **XP, Levels and Badges:** Daily and weekly missions, field quests and seven badges.
+* **Civic Reports:** Prepares a draft to copy or download. You check it and send it to your city yourself.
+* **Six Demo Scans:** Try everything without a photo or an API key.
+* **Private by Design:** No account. Finds stay in your browser, and location metadata is stripped from photos before they are sent.
+
+---
+
+## 📸 Screenshots
+
+| Scan result | My Dex |
+| --- | --- |
+| ![Scan result for an aluminum can](docs/images/result.webp) | ![My Dex collection book](docs/images/dex.webp) |
+
+![Daily, weekly and field missions](docs/images/missions.webp)
+
+---
+
+## 🧱 Technologies Used
+
+<details><summary>This project utilizes the following technologies and services:</summary>
+
+* [**Next.js 16**](https://nextjs.org/): App Router pages and the two server routes, `/api/scan` and `/api/model`.
+* [**React 19**](https://react.dev/): The user interface.
+* [**TypeScript**](https://www.typescriptlang.org/): Types across the app and server.
+* [**Tailwind CSS 4**](https://tailwindcss.com/): Styling and responsive layout.
+* [**Three.js**](https://threejs.org/): The 3D cartoons, drawn in a background worker so the page stays smooth.
+* [**Google Gemini API**](https://ai.google.dev/): Identifies the photo and designs the 3D model, through the Google GenAI SDK.
+* [**Zod**](https://zod.dev/): Checks every AI answer before it reaches the screen.
+* [**Lucide**](https://lucide.dev/): Icons.
+* [**Vercel**](https://vercel.com/): Hosting.
+
+</details>
+
+[![Technologies used](https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,threejs,vercel)](https://skillicons.dev)
+
+---
+
+## 🔗 System Architecture
+
+```mermaid
+flowchart LR
+    A[Photo] --> B[Browser<br/>resize, strip metadata]
+    B --> C["/api/scan<br/>rate limit"]
+    C --> D[Google Gemini]
+    D --> E[Zod check<br/>rarity and guide match]
+    E --> F[Result card]
+    F --> G["/api/model"]
+    G --> H[Three.js cartoon]
+    F --> I[(Browser storage<br/>finds, XP, missions)]
+```
+
+1. **Browser:** Resizes the photo and removes its metadata.
+2. **Server:** Sends it to Gemini. The API key never reaches the browser.
+3. **Check:** Validates the answer, matches it to the guide and sets the rarity.
+4. **Card:** Shows the result, then asks for a 3D model to go with it.
+5. **Storage:** Saves finds and progress in the browser. There is no database, and DEXVERSE does not store your photos on a server.
+
+More detail for developers is in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+---
+
+## 🧰 Getting Started
+
+To get DEXVERSE running locally.
+
+### 📋 Prerequisites
+
+* [Node.js](https://nodejs.org/en/) 22 or newer
+* [Git](https://git-scm.com/downloads)
+* A [Gemini API key](https://aistudio.google.com/apikey), for live scans only. Demo scans work without one.
+
+### 📦 Installation
+
+1. **Clone the repo**
+
+   ```bash
+   git clone https://github.com/suyogsontakke/DexVerse.git
+   ```
+
+   ```bash
+   cd DexVerse
+   ```
+
+2. **Install the packages**
+
+   ```bash
+   npm install
+   ```
+
+3. **Turn on live scans (optional):** copy `.env.example` to `.env.local` and fill in the values from [Environment Variables](#-environment-variables).
+
+### 💻 Run Locally
 
 ```bash
-npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Demo scans work straight away. Live scans need a Gemini key, see below.
+Open http://localhost:3000.
 
-## Turn on scanning
+**Camera on a phone:** browsers only open the camera on `localhost` or HTTPS. Use the live site, or run `npx next dev --experimental-https` and open your computer's network address. Uploading a photo works either way.
 
-Copy `.env.example` to `.env.local`, then set both values and restart:
-
-| Variable | What it is |
-| --- | --- |
-| `GEMINI_API_KEY` | Your key from https://aistudio.google.com/apikey |
-| `GEMINI_MODEL` | One or more Gemini models that accept images, separated by commas. If the first is busy or slow, the next one helps out. |
-| `SITE_URL` | Only when you publish: the public address, such as `https://example.com`, so shared links can load their preview picture. Set it before you build. |
-
-The key is only read in `src/lib/gemini.ts`, on the server. That file is marked `server-only`, so the build fails if browser code ever imports it. `.env.local` is ignored by Git. Never add a `NEXT_PUBLIC_` prefix to it.
-
-## Try the camera on a phone
-
-Browsers only open the camera on `localhost` or HTTPS. Deploy the app to an HTTPS host, or run `npx next dev --experimental-https` and open your computer's network address. Over plain HTTP, "Upload a photo" still works, and most phones offer their camera there.
-
-## Commands
+### 🧪 Commands
 
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Development server |
 | `npm run build` then `npm start` | Production build and server |
-| `npm test` | Tests for scan and model parsing, rarity, demos, XP and levels |
+| `npm test` | Tests for scans, rarity, saved finds, XP and levels |
 | `npm run lint` and `npm run typecheck` | Code checks |
 
-## Try the cards without a key
+---
 
-Open **Scan** and pick one under "Try a demo scan":
+## 🔒 Environment Variables
 
-- **Aluminum can** (EcoDex), **Pothole** (CivicDex), **Golden pothos** (PlantDex), **Tomatoes** (FoodDex) and **Moka pot** (LearnDex) give a standard card.
-- **Moldavite specimen** gives a full-art rare card.
+| Variable | What it is |
+| --- | --- |
+| `GEMINI_API_KEY` | Your Gemini key. **Treat this as secret.** |
+| `GEMINI_MODEL` | One or more Gemini models that accept images, separated by commas. If the first is busy or slow, the next one helps out. |
+| `SITE_URL` | Only when you publish: the public address, so shared links can load their preview picture. Set it before you build. |
 
-All of them are labelled "Demo result" and end with a "Why this matters" box. Save one to see it in My Dex. The results are fixed in `src/lib/demos.ts`. Each demo pays XP once. To see the XP and badge messages again, use Profile, then "Reset progress".
+The key is only read on the server. Git ignores `.env.local`. Never add a `NEXT_PUBLIC_` prefix to the key, because that would send it to the browser.
 
-## How rarity works
+---
 
-Every clear scan gets a rarity. `src/lib/rarity.ts` first compares the name with a short curated list. A match needs at least 85% identification confidence, the right Dex and the exact name, and is shown as "checked against our list". Everything else keeps Gemini's estimate of how often people come across that kind of object, shown as "estimated by Gemini". Below 60% confidence the card says "Rarity unknown". The Rare Eye badge only counts checked finds. A photo never proves value or authenticity.
+## 🌍 Deployment
 
-Scan results carry `rarity`, `rarityReason` and `rarityVerified`. Missing or damaged values are read as "unknown".
+The app needs a host that runs Next.js, because the AI calls happen on the server. Static hosting such as GitHub Pages won't work.
 
-## The guide
+**Vercel:** import this repository, add `GEMINI_API_KEY` and `GEMINI_MODEL` under Environment Variables, and deploy. `vercel.json` already holds the build settings. On the live project, every push to `main` updates the site.
 
-`src/lib/catalogue.ts` lists 50 everyday things, ten per Dex. They are the "Not found" entries in My Dex, and "complete" means all 50. Gemini picks the matching entry during a scan, and the server only accepts one from the same Dex. Everything else is saved as an extra find. To add an entry, add it to the list and give it a shape in `src/components/silhouette.tsx`.
+---
 
-A scan also returns facts, materials, uses and similar (`about` in `scan-schema.ts`). Finds saved before that don't have it, and their page leaves those parts out.
+## 🤝 Contributing
 
-Every scan also returns `whyItMatters`, `impactAreas` and `nextAction` for the "Why this matters" box. The allowed labels per Dex are in `scan-schema.ts`, and the server drops any that don't fit the Dex. Older finds don't have these fields, so their page has no box.
+Contributions, issues and feature requests are welcome! Feel free to check the [issues page](https://github.com/suyogsontakke/DexVerse/issues).
 
-## The look
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Run `npm test`, `npm run lint` and `npm run typecheck`
+4. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+5. Push to the branch (`git push origin feature/AmazingFeature`)
+6. Open a pull request
 
-Colours, fonts and the device parts (`.device`, `.lcd`, `.quest`, `.book`, `.btn`) are in `src/app/globals.css`. The pixel font is hard to read in small sizes and its digits look alike, so use it only for short status words.
+---
 
-## The 3D cartoons
+## 📄 License
 
-After a scan, `/api/model` asks Gemini for a parts list: shapes, sizes, positions and colours. `src/lib/recipe.ts` checks and limits it, and `src/lib/sculpt.ts` builds it in the browser. It usually takes 5 to 10 seconds. Results vary, so every find has a "Make it again" button. The parts list is saved with the find.
+No license has been chosen yet, so all rights are reserved by the authors.
 
-`src/lib/cast.ts` holds the hand-made models for the home page, and `toon.ts` gives them all the ink outline and flat shading. `src/lib/models.ts` picks a hand-made one for an older find whose name matches exactly. The pictures in `public/models` are stills of the hand-made models. If you change one, replace its still too.
+---
 
-All 3D runs in a background worker (`stage.worker.ts`), so drawing never holds up scrolling or touch. `studio.ts` is the page's side of it, and does the work on the page itself where a browser has no 3D in workers. The worker keeps one engine for the whole visit, and `fuse` in `toon.ts` melts each model into a few meshes, because phones slow down with the number of meshes. Only one model per page moves. The others are still pictures that bounce with CSS.
+## 💎 Acknowledgements
 
-## Good to know
+* [Google AI](https://ai.google.dev/)
+* [Next.js](https://nextjs.org/) and [Vercel](https://vercel.com/)
+* [Three.js](https://threejs.org/)
+* [Tailwind CSS](https://tailwindcss.com/)
+* [Lucide](https://lucide.dev/)
+* [Shields.io](https://shields.io/) for badges
+* [Skill Icons](https://skillicons.dev/)
 
-- XP, levels, missions and badges are calculated from your own actions.
-- CivicDex prepares a draft to copy or download. It doesn't submit anything to a city.
-
-## Data
-
-Finds and progress live in this browser's local storage under the key `dexverse`. Photos are resized and stripped of metadata in the browser, sent through the server to Gemini, and not stored by DEXVERSE. A small copy is kept on the device only if you tick the box when saving. Location is only requested from the CivicDex report form.
-
-Scans and models are each limited to 10 per minute per address, counted in memory. Use a shared store for this if you deploy publicly.
+<div align="center">
+  <strong>Scan the World. Discover Everything. Make the World Better.</strong>
+</div>
