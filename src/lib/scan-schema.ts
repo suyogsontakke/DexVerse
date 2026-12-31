@@ -67,6 +67,34 @@ export const scanSchema = z.object({
 /** Older finds have no `about` or impact part. `entry` is the guide slot a find fills, if any. */
 export type ScanResult = Omit<z.infer<typeof scanSchema>, keyof Rating | keyof Impact | "about" | "entry"> & Rating & Partial<Impact> & { about?: About; entry?: string };
 
+/** What a stored find can't do without. Smaller gaps are filled in, so one odd field doesn't cost the find. */
+const storedFind = z.looseObject({
+  id: z.string().min(1),
+  at: z.string(),
+  objectName: z.string().min(1),
+  module: z.enum(MODULE_IDS),
+  summary: z.string().catch(""),
+  confidence: z.number().catch(0),
+  confidenceLabel: z.enum(["High", "Medium", "Low"]).catch("Low"),
+  details: z.array(z.string()).catch([]),
+  actions: z.array(z.string()).catch([]),
+  safetyNote: z.string().catch(""),
+  needsRescan: z.boolean().catch(false),
+});
+
+/** Leaves out damaged finds, so one bad record never takes the whole collection with it. */
+export const usableFinds = <T>(finds: T[]): T[] =>
+  finds.flatMap((find) => {
+    const { data } = storedFind.safeParse(find);
+    return data ? [data as T] : [];
+  });
+
+/** The severity named in a find's details. Whole words only: "highway" is not "high". */
+export function severityOf(details: string[]) {
+  const found = details.join("\n").match(/severity\W+(?:is\W+)?(low|moderate|high)\b/i)?.[1].toLowerCase();
+  return found === "high" ? "High" : found === "low" ? "Low" : "Moderate";
+}
+
 /** Parses raw model text. Throws when it is not the JSON we asked for. */
 export function parseScan(text: string): ScanResult {
   const scan = scanSchema.parse(JSON.parse(text));

@@ -6,7 +6,7 @@ import { DAILY, dailyFor, dayKey, finished, levelOf, totalXp, weeklyFor, weekOf,
 import { DEMOS } from "../src/lib/demos.ts";
 import { rate, readRating } from "../src/lib/rarity.ts";
 import { parseRecipe, readRecipe } from "../src/lib/recipe.ts";
-import { areasFor, impactSchema, parseScan } from "../src/lib/scan-schema.ts";
+import { areasFor, impactSchema, parseScan, severityOf, usableFinds } from "../src/lib/scan-schema.ts";
 
 const scan = {
   objectName: "Drinks bottle", summary: "A clear plastic bottle.", module: "EcoDex", confidence: 94, confidenceLabel: "High",
@@ -135,4 +135,17 @@ test("a cartoon only appears for a name it really matches", () => {
   assert.equal(modelFor("Aluminum can"), "can");
   assert.equal(modelFor("Plastic water bottle (empty)"), "bottle");
   for (const name of ["Banana bread", "Can opener", "Trash can", "Box turtle", "Rose"]) assert.equal(modelFor(name), undefined);
+});
+
+test("severity is read as a whole word", () => {
+  assert.equal(severityOf(["Estimated severity: low, beside a highway"]), "Low");
+  assert.equal(severityOf(["Deep hole", "Estimated severity: high"]), "High");
+  assert.equal(severityOf(["Estimated severity: moderate. Highly visible."]), "Moderate");
+  assert.equal(severityOf([]), "Moderate");
+});
+
+test("a damaged stored find never costs the others", () => {
+  const good = { id: "a", at: "2026-12-31T10:00:00.000Z", ...scan, photo: "data:x" };
+  assert.deepEqual(usableFinds([good, null, { id: "bad" }]), [good]);
+  assert.deepEqual(usableFinds([{ ...good, details: undefined }])[0].details, []);
 });

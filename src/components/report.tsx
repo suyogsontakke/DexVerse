@@ -2,16 +2,12 @@
 
 import { Copy, Download, ImageDown, MapPin } from "lucide-react";
 import { useId, useState } from "react";
+import { severityOf } from "@/lib/scan-schema";
 import { record, type Find } from "@/lib/store";
 import { copyText } from "./result";
 import { CardImage } from "./dex-card";
 
 const LEVELS = ["Low", "Moderate", "High"] as const;
-
-function guessSeverity(find: Find) {
-  const text = find.details.find((d) => /severity/i.test(d))?.toLowerCase() ?? "";
-  return text.includes("high") ? "High" : text.includes("low") ? "Low" : "Moderate";
-}
 
 const GEO_ERRORS: Record<number, string> = {
   1: "Location permission is off. Type the place instead, or leave it blank.",
@@ -22,7 +18,7 @@ const GEO_ERRORS: Record<number, string> = {
 export function Report({ find }: { find: Find }) {
   const id = useId();
   const [issue, setIssue] = useState(find.objectName);
-  const [severity, setSeverity] = useState<string>(() => guessSeverity(find));
+  const [severity, setSeverity] = useState<string>(() => severityOf(find.details));
   const [description, setDescription] = useState(find.summary);
   const [place, setPlace] = useState("");
   const [asking, setAsking] = useState(false);
